@@ -198,7 +198,11 @@ export function SiteWorld({
               makeDefault
               enableDamping={!reduce}
               dampingFactor={0.08}
-              minDistance={consoleId ? 1.2 : 4}
+              // Any powered screen, a host console or a room terminal, lets the
+              // camera come in to reading distance: at 4m a console's 880px
+              // DOM is warped to a quarter of its size and cannot be read, and
+              // a fly-in nearer than that was pushed back out on its last frame.
+              minDistance={consoleId || terminals.anyOn ? 1.2 : 4}
               maxDistance={28}
               maxPolarAngle={Math.PI / 2 - 0.04}
               target={[...camera.target]}
